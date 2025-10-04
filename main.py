@@ -3,7 +3,7 @@ from telegram.ext import ApplicationBuilder, CommandHandler, MessageHandler, Con
 
 # --- Настройки ---
 TOKEN = "ВАШ_ТОКЕН_БОТА"
-ADMIN_ID = 123456789  # замените на ID администратора
+ADMIN_ID = 123456789  # замените на свой ID администратора
 
 # === /start ===
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
@@ -38,7 +38,7 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
     user = update.message.from_user
     text = update.message.text
 
-    # --- Информация для администратора ---
+    # --- Сообщение для администратора с полной информацией ---
     name = user.full_name or "Без имени"
     username = f"@{user.username}" if user.username else "(username отсутствует)"
     user_id = user.id
